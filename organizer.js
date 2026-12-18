@@ -39,6 +39,8 @@ const holidayEmpty = document.querySelector("#holidayEmpty");
 const projectJumpSelect = document.querySelector("#projectJumpSelect");
 const taskJumpSelect = document.querySelector("#taskJumpSelect");
 const caseJumpRelatedToggle = document.querySelector("#caseJumpRelatedToggle");
+const recentTaskList = document.querySelector("#recentTaskList");
+const recentTaskEmpty = document.querySelector("#recentTaskEmpty");
 const searchInput = document.querySelector("#searchInput");
 const clearSearchButton = document.querySelector("#clearSearchButton");
 const searchHint = document.querySelector("#searchHint");
@@ -557,6 +559,63 @@ function renderCaseJumpOptions(activeTasks) {
     })
   );
   taskJumpSelect.disabled = activeTasks.length === 0;
+}
+
+// The most recently registered tasks stay visible under the jump panel so a
+// task added a moment ago can be reopened without searching for it.
+const RECENT_TASK_LIMIT = 5;
+
+function getTaskCreatedTime(task) {
+  const time = new Date(task.createdAt).getTime();
+  return Number.isNaN(time) ? 0 : time;
+}
+
+function formatRegistrationDate(value) {
+  const date = new Date(value);
+  if (Number.isNaN(date.getTime())) return "登録日不明";
+  const pad = (number) => String(number).padStart(2, "0");
+  return `${date.getFullYear()}/${pad(date.getMonth() + 1)}/${pad(date.getDate())} ${pad(date.getHours())}:${pad(date.getMinutes())}`;
+}
+
+function renderRecentTasks() {
+  const recent = [...tasks]
+    .sort((a, b) => getTaskCreatedTime(b) - getTaskCreatedTime(a))
+    .slice(0, RECENT_TASK_LIMIT);
+  recentTaskList.replaceChildren(...recent.map((task) => {
+    const item = document.createElement("li");
+    const button = document.createElement("button");
+    button.type = "button";
+    button.className = "recent-task-button";
+    const status = getTaskStatusMeta(task);
+    button.title = status.key === "active" ? "このTaskへジャンプします" : "このTaskの詳細を開きます";
+
+    const date = document.createElement("time");
+    date.className = "recent-task-date";
+    date.dateTime = task.createdAt || "";
+    date.textContent = formatRegistrationDate(task.createdAt);
+
+    const code = document.createElement("span");
+    code.className = "recent-task-code";
+    code.textContent = task.caseNumber || "";
+
+    const title = document.createElement("span");
+    title.className = "recent-task-title";
+    title.textContent = task.title || "(無題)";
+
+    button.append(date, code, title);
+    if (status.key !== "active") {
+      const badge = document.createElement("span");
+      badge.className = `recent-task-status is-${status.key}`;
+      badge.textContent = status.label;
+      button.append(badge);
+    }
+    button.addEventListener("click", () => {
+      if (!jumpToActiveTask(task.id)) openTaskDetail(task);
+    });
+    item.append(button);
+    return item;
+  }));
+  recentTaskEmpty.hidden = recent.length > 0;
 }
 
 function createCalendarMonth(activeTasks, year, month, monthOffset) {
@@ -3279,6 +3338,7 @@ function render() {
   activeList.replaceChildren(...active.map((task, index) => createActiveCard(task, index, active.length)));
   renderDeadlineCalendar(active);
   renderCaseJumpOptions(active);
+  renderRecentTasks();
   renderCompactTaskTable(active);
   completedList.replaceChildren(...completed.map(createCompletedCard));
   canceledList.replaceChildren(...canceled.map(createCanceledCard));

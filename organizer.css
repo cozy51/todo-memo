@@ -806,6 +806,89 @@ button {
   background: #f2f5fa;
 }
 
+.recent-tasks {
+  grid-column: 1 / -1;
+  padding-top: 14px;
+  border-top: 1px dashed var(--line);
+}
+
+.recent-tasks-heading {
+  margin: 0 0 8px;
+  color: #46546d;
+  font-size: 12px;
+  font-weight: 750;
+}
+
+.recent-task-list {
+  display: grid;
+  gap: 4px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.recent-task-button {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  padding: 6px 10px;
+  color: var(--ink);
+  border: 1px solid transparent;
+  border-radius: 8px;
+  background: #f6f8fc;
+  font: inherit;
+  font-size: 13px;
+  text-align: left;
+  cursor: pointer;
+}
+
+.recent-task-button:hover {
+  border-color: var(--line-strong);
+  background: white;
+}
+
+.recent-task-button:focus-visible {
+  outline: 3px solid rgba(47, 111, 237, .16);
+}
+
+.recent-task-date {
+  flex: none;
+  color: var(--muted);
+  font-size: 12px;
+  font-variant-numeric: tabular-nums;
+}
+
+.recent-task-code {
+  flex: none;
+  color: var(--accent);
+  font-weight: 700;
+}
+
+.recent-task-title {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.recent-task-status {
+  flex: none;
+  padding: 1px 8px;
+  color: #5d6b84;
+  border-radius: 999px;
+  background: #e8edf5;
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.recent-task-empty {
+  margin: 0;
+  color: var(--muted);
+  font-size: 12px;
+}
+
 .parent-task-group[id] {
   scroll-margin-top: 24px;
 }

@@ -563,7 +563,7 @@ function renderCaseJumpOptions(activeTasks) {
 
 // The most recently registered tasks stay visible under the jump panel so a
 // task added a moment ago can be reopened without searching for it.
-const RECENT_TASK_LIMIT = 5;
+const RECENT_TASK_LIMIT = 10;
 
 function getTaskCreatedTime(task) {
   const time = new Date(task.createdAt).getTime();
@@ -583,13 +583,17 @@ function renderRecentTasks() {
   const recent = [...tasks]
     .sort((a, b) => getTaskCreatedTime(b) - getTaskCreatedTime(a))
     .slice(0, RECENT_TASK_LIMIT);
-  recentTaskList.replaceChildren(...recent.map((task) => {
+  recentTaskList.replaceChildren(...recent.map((task, index) => {
     const item = document.createElement("li");
     const button = document.createElement("button");
     button.type = "button";
     button.className = "recent-task-button";
     const status = getTaskStatusMeta(task);
     button.title = status.key === "active" ? "このTaskへジャンプします" : "このTaskの詳細を開きます";
+
+    const order = document.createElement("span");
+    order.className = "recent-task-order";
+    order.textContent = String(index + 1);
 
     const date = document.createElement("time");
     date.className = "recent-task-date";
@@ -604,7 +608,7 @@ function renderRecentTasks() {
     title.className = "recent-task-title";
     title.textContent = task.title || "(無題)";
 
-    button.append(date, code, title);
+    button.append(order, date, code, title);
     if (status.key !== "active") {
       const badge = document.createElement("span");
       badge.className = `recent-task-status is-${status.key}`;

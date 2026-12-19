@@ -578,6 +578,8 @@ function formatRegistrationDate(value) {
 }
 
 function renderRecentTasks() {
+  // A page without the panel must not stop the rest of render() from running.
+  if (!recentTaskList) return;
   const recent = [...tasks]
     .sort((a, b) => getTaskCreatedTime(b) - getTaskCreatedTime(a))
     .slice(0, RECENT_TASK_LIMIT);
@@ -615,7 +617,7 @@ function renderRecentTasks() {
     item.append(button);
     return item;
   }));
-  recentTaskEmpty.hidden = recent.length > 0;
+  if (recentTaskEmpty) recentTaskEmpty.hidden = recent.length > 0;
 }
 
 function createCalendarMonth(activeTasks, year, month, monthOffset) {

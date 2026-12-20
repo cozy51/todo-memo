@@ -825,8 +825,8 @@ button {
   margin: 0;
   padding: 0 4px 0 0;
   list-style: none;
-  /* Up to 10 tasks are listed, but the panel stays about 5 rows tall and the
-     rest is reached by scrolling inside the list. */
+  /* The latest 10 (or all, after the toggle link) are listed, but the panel
+     stays about 5 rows tall and the rest is reached by scrolling inside it. */
   max-height: calc(5 * var(--recent-task-row-height) + 4 * 4px);
   overflow-y: auto;
   overscroll-behavior: contain;
@@ -902,6 +902,55 @@ button {
   background: #e8edf5;
   font-size: 11px;
   font-weight: 700;
+}
+
+.recent-task-project {
+  flex: 0 1 auto;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  max-width: 40%;
+  min-width: 0;
+  padding: 1px 8px;
+  color: #3f4d66;
+  border: 1px solid #d9e2f0;
+  border-radius: 999px;
+  background: white;
+  font-size: 11px;
+}
+
+.recent-task-project-code {
+  flex: none;
+  color: #6a4fc9;
+  font-weight: 750;
+}
+
+.recent-task-project-name {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.recent-task-toggle {
+  margin-top: 6px;
+  padding: 2px 4px;
+  color: var(--accent);
+  border: 0;
+  background: none;
+  font: inherit;
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.recent-task-toggle:hover {
+  text-decoration: underline;
+}
+
+.recent-task-toggle:focus-visible {
+  outline: 3px solid rgba(47, 111, 237, .16);
+  border-radius: 4px;
 }
 
 .recent-task-empty {
